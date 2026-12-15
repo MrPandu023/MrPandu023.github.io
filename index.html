@@ -178,6 +178,18 @@
             transform: translateY(0);
         }
 
+        .personal-photo-grayscale {
+            opacity: 0;
+            filter: grayscale(1);
+            mask-image: radial-gradient(circle .01cm at var(--photo-pointer-x, -1cm) var(--photo-pointer-y, -1cm), #000 45%, transparent 100%);
+            -webkit-mask-image: radial-gradient(circle .01cm at var(--photo-pointer-x, -1cm) var(--photo-pointer-y, -1cm), #000 45%, transparent 100%);
+            transition: opacity 120ms ease;
+        }
+
+        .personal-photo-grayscale.is-visible {
+            opacity: 1;
+        }
+
         @media (prefers-reduced-motion: reduce) {
             .scroll-reveal {
                 opacity: 1;
@@ -218,19 +230,7 @@
 
             <!-- HERO SECTION -->
             <section id="about" class="relative pt-6 sm:pt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-                <!-- PERSONAL PHOTO -->
-                <div class="relative group my-4 w-full max-w-md lg:col-span-5 justify-self-center lg:justify-self-start">
-                    <div class="absolute -inset-2 bg-gradient-to-br from-yellow-300 via-brand-amber to-brand-red rounded-3xl blur-xl opacity-60 group-hover:opacity-90 transition duration-500"></div>
-                    <div class="relative h-[380px] sm:h-[480px] lg:h-[540px] w-full rounded-3xl overflow-hidden border border-amber-300/40 shadow-2xl">
-                        <img src="pictures/personal_photo.jpg" alt="Mr. Pandu Personal Photo" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
-                    </div>
-                    <div class="relative z-10 mt-5 text-center">
-                        <h2 class="text-3xl sm:text-4xl font-black uppercase tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 via-amber-400 to-yellow-200">Mukesh Pandeya</h2>
-                        <p class="mt-1 text-base font-bold tracking-widest text-white">aka Mr Pandu</p>
-                    </div>
-                </div>
-
-                <div class="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left">
+                <div class="order-2 lg:order-1 lg:col-span-6 flex flex-col items-center lg:items-start text-center lg:text-left">
                     <!-- Hero Heading & Description -->
                     <div class="max-w-3xl space-y-4">
                         <h1 class="text-4xl sm:text-6xl font-bold tracking-tight text-slate-100 dark:text-slate-100 light:text-slate-900 leading-tight">
@@ -254,6 +254,19 @@
                         </a>
                     </div>
 
+                </div>
+
+                <!-- PERSONAL PHOTO -->
+                <div class="personal-photo-group order-1 lg:order-2 relative my-4 w-full max-w-md lg:max-w-[44rem] lg:col-span-6 justify-self-center lg:justify-self-end text-center">
+                    <div class="personal-photo-glow absolute inset-x-10 bottom-20 h-28 rounded-full bg-gradient-to-br from-yellow-300/60 via-brand-amber/50 to-brand-red/50 blur-2xl opacity-50"></div>
+                    <div class="relative isolate w-full flex items-end justify-center">
+                        <img src="pictures/personal_photo.png" alt="Mr. Pandu Personal Photo" class="personal-photo relative z-10 h-auto w-full lg:w-[120%] lg:max-w-none object-contain object-bottom">
+                        <img src="pictures/personal_photo.png" alt="" aria-hidden="true" class="personal-photo-grayscale absolute z-10 bottom-0 left-1/2 -translate-x-1/2 h-auto w-full lg:w-[120%] lg:max-w-none object-contain object-bottom pointer-events-none">
+                        <img src="pictures/frame_transparentback.png" alt="" aria-hidden="true" class="personal-photo-frame absolute z-20 bottom-0 left-1/2 w-[130%] lg:w-[170%] max-w-none -translate-x-1/2 translate-y-[1cm] object-contain object-bottom pointer-events-none">
+                    </div>
+                    <div class="relative z-10 mt-5 text-center">
+                        <h2 class="text-[2.0625rem] leading-[2.475rem] sm:text-[2.475rem] sm:leading-[2.75rem] font-black uppercase tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-brand-500 to-amber-600">Mukesh Pandeya</h2>
+                    </div>
                 </div>
             </section>
 
@@ -351,7 +364,7 @@
                 <div aria-label="Get in touch" class="glass-panel w-full rounded-3xl border border-amber-300/20 p-6 text-center sm:p-8">
                     <h2 class="text-2xl font-bold text-slate-100 dark:text-slate-100 light:text-slate-900">Get In Touch</h2>
                     <div class="mt-6 flex items-center justify-center gap-4 text-slate-100 dark:text-slate-100 light:text-slate-800">
-                        <a href="https://www.facebook.com/profile.php?id=61595197903696" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook" class="rounded-full p-3 glass-panel hover:text-blue-500 hover:scale-110 transition-all">
+                        <a href="https://www.facebook.com/mukesh.pandeya.73/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook" class="rounded-full p-3 glass-panel hover:text-blue-500 hover:scale-110 transition-all">
                             <svg class="h-5 w-5" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
                                 <path d="M13.4 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.6 1.6-1.6h1.7V3.5c-.3-.1-1.4-.1-2.6-.1-2.6 0-4.4 1.6-4.4 4.5v2.1H7v3.1h2.7v8z"/>
                             </svg>
@@ -383,7 +396,7 @@
         <!-- FOOTER -->
         <footer class="mt-20 border-t border-slate-800/80 dark:border-slate-800/80 light:border-slate-200 py-8 px-4 sm:px-8 text-center text-xs text-slate-500">
             <div>
-                © <span id="year"></span> Mukesh Pandeya. All rights reserved.
+                © <span id="year"></span> Mukesh Pandeya.
             </div>
         </footer>
 
@@ -396,6 +409,73 @@
 
         // Dynamic Year
         document.getElementById('year').textContent = new Date().getFullYear();
+
+        const personalPhotoGroup = document.querySelector('.personal-photo-group');
+        const personalPhoto = personalPhotoGroup.querySelector('.personal-photo');
+        const personalPhotoGrayscale = personalPhotoGroup.querySelector('.personal-photo-grayscale');
+        const personalPhotoFrame = personalPhotoGroup.querySelector('.personal-photo-frame');
+        const alphaMaps = new WeakMap();
+
+        const cacheImageAlpha = (image) => {
+            if (!image.complete || !image.naturalWidth) {
+                return;
+            }
+
+            const canvas = document.createElement('canvas');
+            canvas.width = image.naturalWidth;
+            canvas.height = image.naturalHeight;
+            const context = canvas.getContext('2d', { willReadFrequently: true });
+            if (!context) {
+                throw new Error('Could not inspect personal photo transparency.');
+            }
+
+            context.drawImage(image, 0, 0);
+            alphaMaps.set(image, {
+                width: canvas.width,
+                height: canvas.height,
+                pixels: context.getImageData(0, 0, canvas.width, canvas.height).data
+            });
+        };
+
+        const isOpaqueAt = (image, clientX, clientY) => {
+            const alphaMap = alphaMaps.get(image);
+            if (!alphaMap) {
+                return false;
+            }
+
+            const bounds = image.getBoundingClientRect();
+            if (clientX < bounds.left || clientX >= bounds.right || clientY < bounds.top || clientY >= bounds.bottom) {
+                return false;
+            }
+
+            const x = Math.floor((clientX - bounds.left) * alphaMap.width / bounds.width);
+            const y = Math.floor((clientY - bounds.top) * alphaMap.height / bounds.height);
+            return alphaMap.pixels[(y * alphaMap.width + x) * 4 + 3] > 24;
+        };
+
+        [personalPhoto, personalPhotoFrame].forEach((image) => {
+            if (image.complete) {
+                cacheImageAlpha(image);
+            } else {
+                image.addEventListener('load', () => cacheImageAlpha(image), { once: true });
+            }
+        });
+
+        personalPhotoGroup.addEventListener('pointermove', (event) => {
+            const hoveringPhoto = isOpaqueAt(personalPhoto, event.clientX, event.clientY)
+                && !isOpaqueAt(personalPhotoFrame, event.clientX, event.clientY);
+            if (hoveringPhoto) {
+                const bounds = personalPhoto.getBoundingClientRect();
+                personalPhotoGrayscale.style.setProperty('--photo-pointer-x', `${((event.clientX - bounds.left) / bounds.width) * 100}%`);
+                personalPhotoGrayscale.style.setProperty('--photo-pointer-y', `${((event.clientY - bounds.top) / bounds.height) * 100}%`);
+                personalPhotoGrayscale.classList.add('is-visible');
+            } else {
+                personalPhotoGrayscale.classList.remove('is-visible');
+            }
+        });
+        personalPhotoGroup.addEventListener('pointerleave', () => {
+            personalPhotoGrayscale.classList.remove('is-visible');
+        });
 
         // Smoothly scroll to contact while preserving the URL fragment.
         document.getElementById('contactScrollLink').addEventListener('click', (event) => {

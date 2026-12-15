@@ -54,9 +54,39 @@
                     </div>
                 </div>
 
+                <div class="electronics-details electronics-details--next-project">
+                    <div class="card-grid electronics-cards">
+                        <article class="project-card">
+                            <h2>Mini ESP32-CAM</h2>
+                            <p class="project-summary">A compact, standalone handheld camera built around an ESP32-CAM module with onboard microSD storage and a physical shutter button for simple offline point-and-shoot photography.</p>
+
+                            <div class="electronics-project-section">
+                                <h3>Components</h3>
+                                <ul class="electronics-project-list">
+                                    <li>ESP32-CAM module with microSD card storage</li>
+                                    <li>Mini buck-boost voltage regulator module</li>
+                                    <li>Charger module and rechargeable LiPo battery</li>
+                                    <li>Two physical switches: a main power switch and a push-button shutter switch</li>
+                                </ul>
+                            </div>
+
+                            <div class="electronics-project-section">
+                                <h3>How it works</h3>
+                                <p>Turning on the main power switch feeds regulated power from the LiPo battery through the buck-boost module to boot the ESP32-CAM and initialize the camera and microSD card. Pressing and holding the shutter button triggers a light flash pulse while framing, and releasing it fires a bright flash burst, captures a photo, and saves the image directly to the microSD card.</p>
+                                <p>Because the system operates completely offline without Wi-Fi or wireless communication, all photos are stored locally on the microSD card for direct transfer afterward.</p>
+                            </div>
+                        </article>
+                    </div>
+                    <figure class="electronics-portrait">
+                        <div class="electronics-photo-frame">
+                            <img src="../pictures/espcam_front.jpg" alt="Front view of the Mini ESP32-CAM project" class="electronics-photo">
+                        </div>
+                    </figure>
+                </div>
+
             </section>
         </main>
-        <footer>&copy; <span id="year"></span> Mukesh Pandeya. All rights reserved.</footer>
+        <footer>&copy; <span id="year"></span> Mukesh Pandeya.</footer>
     </div>
     <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>

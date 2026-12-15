@@ -594,6 +594,10 @@ h1 {
     object-fit: cover;
 }
 
+.electronics-details--next-project {
+    margin-top: 3.5rem;
+}
+
 .motovlogging-details,
 .electronics-details {
     display: grid;
@@ -721,10 +725,24 @@ footer {
         gap: 2rem;
     }
 
+    .electronics-details--next-project {
+        grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    }
+
     .motovlogging-portrait,
     .electronics-portrait {
         max-width: 28rem;
         margin: 0;
+    }
+
+    .electronics-details--next-project .electronics-portrait {
+        justify-self: end;
+        width: 100%;
+        height: 100%;
+    }
+
+    .electronics-details--next-project .electronics-photo-frame {
+        height: 100%;
     }
 
     .motovlogging-photo-frame,
