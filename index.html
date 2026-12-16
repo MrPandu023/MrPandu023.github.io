@@ -128,17 +128,19 @@
             line-height: 0.95;
             white-space: nowrap;
         }
-        .welcome-screen__name {
+        .identity-name {
             display: inline-block;
             background: linear-gradient(to right, #eab308, #ca8a04);
             background-clip: text;
             color: transparent;
             font-family: 'Space Grotesk', sans-serif;
-            font-size: clamp(1rem, 2.4vw, 1.35rem);
-            font-weight: 900;
-            letter-spacing: 0.05em;
-            line-height: 1.2;
-            text-transform: uppercase;
+            font-size: clamp(2.475rem, 4.752vw, 3.069rem);
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            line-height: 1.35;
+        }
+        .welcome-screen__name {
+            font-size: clamp(1rem, 2vw, 1.2rem);
         }
         .welcome-screen:focus-visible {
             outline: 2px solid #fff;
@@ -275,7 +277,7 @@
 
         @media (prefers-reduced-motion: reduce) {
             .welcome-screen {
-                transition: none;
+                transition: opacity 180ms ease;
             }
         }
 
@@ -298,7 +300,7 @@
     <button class="welcome-screen" id="welcomeScreen" type="button" aria-label="Enter Mukesh Pandeya's portfolio">
         <span class="welcome-screen__content">
             <span class="welcome-screen__title" aria-hidden="true">WELCOME</span>
-            <span class="welcome-screen__name" id="welcomeName" aria-hidden="true">Mukesh Pandeya</span>
+            <span class="welcome-screen__name identity-name" aria-hidden="true">ᴍᴜᴋᴇꜱʜ ᴘᴀɴᴅᴇʏᴀ</span>
         </span>
         <span class="welcome-screen__prompt" aria-hidden="true">Click to Enter</span>
         <span class="welcome-screen__status" id="welcomeStatus" role="status" aria-live="polite"></span>
@@ -307,7 +309,6 @@
     <!-- Logo Image Background -->
     <div class="fixed inset-0 bg-watermark pointer-events-none opacity-35 z-0"></div>
     <div class="fixed inset-0 bg-theme-overlay pointer-events-none z-0 transition-colors duration-300" id="bgGradientOverlay"></div>
-
     <!-- Interactive Glowing Canvas Lights -->
     <div class="fixed top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-brand-amber/15 rounded-full blur-[140px] pointer-events-none animate-pulse-glow z-0"></div>
     <div class="fixed bottom-10 right-10 w-[350px] h-[350px] bg-brand-red/10 rounded-full blur-[120px] pointer-events-none z-0"></div>
@@ -323,7 +324,7 @@
                 <div class="order-2 lg:order-1 lg:col-span-6 flex flex-col items-center lg:items-start text-center lg:text-left">
                     <!-- Hero Heading & Description -->
                     <div class="max-w-3xl space-y-4">
-                        <h1 tabindex="-1" class="text-4xl sm:text-6xl font-bold tracking-tight text-slate-100 dark:text-slate-100 light:text-slate-900 leading-tight">
+                        <h1 class="text-4xl sm:text-6xl font-bold tracking-tight text-slate-100 dark:text-slate-100 light:text-slate-900 leading-tight">
                             Content Creator & <br>
                             <span class="bg-gradient-to-r from-yellow-300 via-amber-500 to-red-500 bg-clip-text text-transparent">FiveM Developer</span>
                         </h1>
@@ -352,9 +353,6 @@
                     <div class="relative isolate w-full flex items-end justify-center">
                         <img src="pictures/personal_photo.png" alt="Mr. Pandu Personal Photo" class="personal-photo relative z-10 h-auto w-full lg:w-[120%] lg:max-w-none object-contain object-bottom" fetchpriority="high">
                         <img src="pictures/personal_photo.png" alt="" aria-hidden="true" class="personal-photo-grayscale absolute z-10 bottom-0 left-1/2 -translate-x-1/2 h-auto w-full lg:w-[120%] lg:max-w-none object-contain object-bottom pointer-events-none">
-                    </div>
-                    <div class="relative z-10 mt-5 text-center">
-                        <h2 class="inline-block text-[2.0625rem] leading-[2.475rem] sm:text-[2.475rem] sm:leading-[2.75rem] font-black uppercase tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-brand-500 to-amber-600">Mukesh Pandeya</h2>
                     </div>
                 </div>
             </section>
@@ -503,7 +501,6 @@
 
         const pageShell = document.querySelector('.page-shell');
         const welcomeScreen = document.getElementById('welcomeScreen');
-        const welcomeName = document.getElementById('welcomeName');
         const welcomePrompt = document.querySelector('.welcome-screen__prompt');
         const welcomeStatus = document.getElementById('welcomeStatus');
         pageShell.inert = true;
@@ -542,6 +539,16 @@
             }
         });
 
+        const pageImageSources = new Set(
+            [...document.images]
+                .map((image) => image.currentSrc || image.src)
+                .filter(Boolean)
+        );
+        pageImageSources.add(new URL('pictures/Mr_pandu_logo_1.jpg', document.baseURI).href);
+        const pageImagesReady = Promise.all(
+            [...pageImageSources].map((source) => loadAndDecodeImage(source))
+        );
+
         welcomeScreen.addEventListener('click', async () => {
             if (isEntering) {
                 return;
@@ -549,14 +556,7 @@
             isEntering = true;
             welcomePrompt.textContent = 'Entering...';
 
-            const imageSources = new Set(
-                [...document.images].map((image) => image.currentSrc || image.src)
-            );
-            imageSources.add(new URL('pictures/Mr_pandu_logo_1.jpg', document.baseURI).href);
-
-            const imageResults = await Promise.all(
-                [...imageSources].map((source) => loadAndDecodeImage(source))
-            );
+            const imageResults = await pageImagesReady;
             const failedImages = imageResults.filter((loaded) => !loaded).length;
             if (failedImages) {
                 welcomeStatus.textContent = `${failedImages} image${failedImages === 1 ? '' : 's'} could not be loaded. Continuing with available images.`;
@@ -564,45 +564,13 @@
 
             const closeWelcomeScreen = () => {
                 pageShell.inert = false;
+                welcomeScreen.blur();
                 document.documentElement.classList.remove('welcome-enabled', 'welcome-leaving');
-                document.querySelector('#about h1').focus();
             };
 
-            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                closeWelcomeScreen();
-                return;
-            }
-
-            const destination = document.querySelector('.personal-photo-group h2');
-            const sourceBounds = welcomeName.getBoundingClientRect();
-            const destinationBounds = destination.getBoundingClientRect();
-            const flyingName = welcomeName.cloneNode(true);
-            flyingName.style.position = 'fixed';
-            flyingName.style.top = `${sourceBounds.top}px`;
-            flyingName.style.left = `${sourceBounds.left}px`;
-            flyingName.style.zIndex = '60';
-            flyingName.style.margin = '0';
-            flyingName.style.transformOrigin = 'center center';
-            flyingName.style.pointerEvents = 'none';
-            document.body.appendChild(flyingName);
-
-            const translateX = destinationBounds.left + destinationBounds.width / 2 - (sourceBounds.left + sourceBounds.width / 2);
-            const translateY = destinationBounds.top + destinationBounds.height / 2 - (sourceBounds.top + sourceBounds.height / 2);
-            const scaleX = destinationBounds.width / sourceBounds.width;
-            const scaleY = destinationBounds.height / sourceBounds.height;
-            const nameAnimation = flyingName.animate([
-                { transform: 'translate(0, 0) scale(1, 1)' },
-                { transform: `translate(${translateX}px, ${translateY}px) scale(${scaleX}, ${scaleY})` }
-            ], {
-                duration: 900,
-                easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)'
-            });
-
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             document.documentElement.classList.add('welcome-leaving');
-            nameAnimation.addEventListener('finish', () => {
-                flyingName.remove();
-                closeWelcomeScreen();
-            }, { once: true });
+            window.setTimeout(closeWelcomeScreen, prefersReducedMotion ? 180 : 450);
         });
 
         const personalPhotoGroup = document.querySelector('.personal-photo-group');
