@@ -5,6 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mukesh Pandeya</title>
     <link rel="icon" href="pictures/favicon.ico" type="image/x-icon">
+    <link rel="preload" as="image" href="pictures/Mr_pandu_logo_1.jpg">
+    <link rel="preload" as="image" href="pictures/personal_photo.png">
+    <link rel="preload" as="image" href="pictures/Dev%20Works/Trial%20center/trialcenter_3.jpg">
+    <script>
+        document.documentElement.classList.add('welcome-enabled');
+    </script>
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -68,6 +74,95 @@
         .page-shell {
             min-height: 100vh;
             min-height: 100dvh;
+        }
+        html.welcome-enabled,
+        html.welcome-enabled body {
+            overflow: hidden;
+        }
+        .welcome-screen {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            min-height: 100vh;
+            min-height: 100dvh;
+            overflow: hidden;
+            appearance: none;
+            border: 0;
+            padding: 1rem;
+            background:
+                linear-gradient(145deg, rgba(10, 10, 12, 0.88), rgba(21, 17, 8, 0.94)),
+                url('pictures/Mr_pandu_logo_1.jpg') center / cover no-repeat;
+            color: #f1f5f9;
+            font: inherit;
+            text-align: center;
+            cursor: pointer;
+            opacity: 1;
+            transition: opacity 450ms ease;
+        }
+        .welcome-enabled .welcome-screen {
+            display: flex;
+        }
+        .welcome-leaving .welcome-screen {
+            opacity: 0;
+        }
+        .welcome-screen__content {
+            display: flex;
+            width: 100%;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+        }
+        .welcome-screen__title {
+            display: block;
+            max-width: 100%;
+            color: #fff;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(3rem, 16vw, 16rem);
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            line-height: 0.95;
+            white-space: nowrap;
+        }
+        .welcome-screen__name {
+            display: inline-block;
+            background: linear-gradient(to right, #eab308, #ca8a04);
+            background-clip: text;
+            color: transparent;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(1rem, 2.4vw, 1.35rem);
+            font-weight: 900;
+            letter-spacing: 0.05em;
+            line-height: 1.2;
+            text-transform: uppercase;
+        }
+        .welcome-screen:focus-visible {
+            outline: 2px solid #fff;
+            outline-offset: 4px;
+        }
+        .welcome-screen__prompt {
+            position: absolute;
+            right: 1rem;
+            bottom: max(1.75rem, env(safe-area-inset-bottom));
+            left: 1rem;
+            color: #e2e8f0;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+        }
+        .welcome-screen__status {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            clip-path: inset(50%);
         }
         * {
             cursor: url('pictures/cursor.webp') 16 16, auto;
@@ -166,18 +261,6 @@
             opacity: 1;
         }
 
-        .scroll-reveal {
-            opacity: 0;
-            transform: translateY(24px);
-            transition: opacity 650ms ease, transform 650ms cubic-bezier(0.2, 0.65, 0.3, 1);
-            transition-delay: var(--reveal-delay, 0ms);
-        }
-
-        .scroll-reveal.is-visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
         .personal-photo-grayscale {
             opacity: 0;
             filter: grayscale(1);
@@ -191,9 +274,7 @@
         }
 
         @media (prefers-reduced-motion: reduce) {
-            .scroll-reveal {
-                opacity: 1;
-                transform: none;
+            .welcome-screen {
                 transition: none;
             }
         }
@@ -214,6 +295,15 @@
 
 <body class="bg-darkbg text-slate-100 relative overflow-x-hidden selection:bg-brand-500 selection:text-black">
 
+    <button class="welcome-screen" id="welcomeScreen" type="button" aria-label="Enter Mukesh Pandeya's portfolio">
+        <span class="welcome-screen__content">
+            <span class="welcome-screen__title" aria-hidden="true">WELCOME</span>
+            <span class="welcome-screen__name" id="welcomeName" aria-hidden="true">Mukesh Pandeya</span>
+        </span>
+        <span class="welcome-screen__prompt" aria-hidden="true">Click to Enter</span>
+        <span class="welcome-screen__status" id="welcomeStatus" role="status" aria-live="polite"></span>
+    </button>
+
     <!-- Logo Image Background -->
     <div class="fixed inset-0 bg-watermark pointer-events-none opacity-35 z-0"></div>
     <div class="fixed inset-0 bg-theme-overlay pointer-events-none z-0 transition-colors duration-300" id="bgGradientOverlay"></div>
@@ -233,7 +323,7 @@
                 <div class="order-2 lg:order-1 lg:col-span-6 flex flex-col items-center lg:items-start text-center lg:text-left">
                     <!-- Hero Heading & Description -->
                     <div class="max-w-3xl space-y-4">
-                        <h1 class="text-4xl sm:text-6xl font-bold tracking-tight text-slate-100 dark:text-slate-100 light:text-slate-900 leading-tight">
+                        <h1 tabindex="-1" class="text-4xl sm:text-6xl font-bold tracking-tight text-slate-100 dark:text-slate-100 light:text-slate-900 leading-tight">
                             Content Creator & <br>
                             <span class="bg-gradient-to-r from-yellow-300 via-amber-500 to-red-500 bg-clip-text text-transparent">FiveM Developer</span>
                         </h1>
@@ -260,11 +350,11 @@
                 <div class="personal-photo-group order-1 lg:order-2 relative my-4 w-full max-w-md lg:max-w-[44rem] lg:col-span-6 justify-self-center lg:justify-self-end text-center">
                     <div class="personal-photo-glow absolute inset-x-10 bottom-20 h-28 rounded-full bg-gradient-to-br from-yellow-300/60 via-brand-amber/50 to-brand-red/50 blur-2xl opacity-50"></div>
                     <div class="relative isolate w-full flex items-end justify-center">
-                        <img src="pictures/personal_photo.png" alt="Mr. Pandu Personal Photo" class="personal-photo relative z-10 h-auto w-full lg:w-[120%] lg:max-w-none object-contain object-bottom">
+                        <img src="pictures/personal_photo.png" alt="Mr. Pandu Personal Photo" class="personal-photo relative z-10 h-auto w-full lg:w-[120%] lg:max-w-none object-contain object-bottom" fetchpriority="high">
                         <img src="pictures/personal_photo.png" alt="" aria-hidden="true" class="personal-photo-grayscale absolute z-10 bottom-0 left-1/2 -translate-x-1/2 h-auto w-full lg:w-[120%] lg:max-w-none object-contain object-bottom pointer-events-none">
                     </div>
                     <div class="relative z-10 mt-5 text-center">
-                        <h2 class="text-[2.0625rem] leading-[2.475rem] sm:text-[2.475rem] sm:leading-[2.75rem] font-black uppercase tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-brand-500 to-amber-600">Mukesh Pandeya</h2>
+                        <h2 class="inline-block text-[2.0625rem] leading-[2.475rem] sm:text-[2.475rem] sm:leading-[2.75rem] font-black uppercase tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-brand-500 to-amber-600">Mukesh Pandeya</h2>
                     </div>
                 </div>
             </section>
@@ -404,10 +494,116 @@
     <!-- JAVASCRIPT LOGIC -->
     <script>
         // Initialize Lucide icons
-        lucide.createIcons();
+        if (window.lucide) {
+            lucide.createIcons();
+        }
 
         // Dynamic Year
         document.getElementById('year').textContent = new Date().getFullYear();
+
+        const pageShell = document.querySelector('.page-shell');
+        const welcomeScreen = document.getElementById('welcomeScreen');
+        const welcomeName = document.getElementById('welcomeName');
+        const welcomePrompt = document.querySelector('.welcome-screen__prompt');
+        const welcomeStatus = document.getElementById('welcomeStatus');
+        pageShell.inert = true;
+        welcomeScreen.focus();
+        let isEntering = false;
+
+        const loadAndDecodeImage = (source) => new Promise((resolve) => {
+            const image = new Image();
+            let settled = false;
+
+            const finish = async (loaded) => {
+                if (settled) {
+                    return;
+                }
+                settled = true;
+                if (!loaded || !image.naturalWidth) {
+                    resolve(false);
+                    return;
+                }
+
+                try {
+                    if (image.decode) {
+                        await image.decode();
+                    }
+                    resolve(true);
+                } catch {
+                    resolve(false);
+                }
+            };
+
+            image.addEventListener('load', () => finish(true), { once: true });
+            image.addEventListener('error', () => finish(false), { once: true });
+            image.src = source;
+            if (image.complete) {
+                finish(image.naturalWidth > 0);
+            }
+        });
+
+        welcomeScreen.addEventListener('click', async () => {
+            if (isEntering) {
+                return;
+            }
+            isEntering = true;
+            welcomePrompt.textContent = 'Entering...';
+
+            const imageSources = new Set(
+                [...document.images].map((image) => image.currentSrc || image.src)
+            );
+            imageSources.add(new URL('pictures/Mr_pandu_logo_1.jpg', document.baseURI).href);
+
+            const imageResults = await Promise.all(
+                [...imageSources].map((source) => loadAndDecodeImage(source))
+            );
+            const failedImages = imageResults.filter((loaded) => !loaded).length;
+            if (failedImages) {
+                welcomeStatus.textContent = `${failedImages} image${failedImages === 1 ? '' : 's'} could not be loaded. Continuing with available images.`;
+            }
+
+            const closeWelcomeScreen = () => {
+                pageShell.inert = false;
+                document.documentElement.classList.remove('welcome-enabled', 'welcome-leaving');
+                document.querySelector('#about h1').focus();
+            };
+
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                closeWelcomeScreen();
+                return;
+            }
+
+            const destination = document.querySelector('.personal-photo-group h2');
+            const sourceBounds = welcomeName.getBoundingClientRect();
+            const destinationBounds = destination.getBoundingClientRect();
+            const flyingName = welcomeName.cloneNode(true);
+            flyingName.style.position = 'fixed';
+            flyingName.style.top = `${sourceBounds.top}px`;
+            flyingName.style.left = `${sourceBounds.left}px`;
+            flyingName.style.zIndex = '60';
+            flyingName.style.margin = '0';
+            flyingName.style.transformOrigin = 'center center';
+            flyingName.style.pointerEvents = 'none';
+            document.body.appendChild(flyingName);
+
+            const translateX = destinationBounds.left + destinationBounds.width / 2 - (sourceBounds.left + sourceBounds.width / 2);
+            const translateY = destinationBounds.top + destinationBounds.height / 2 - (sourceBounds.top + sourceBounds.height / 2);
+            const scaleX = destinationBounds.width / sourceBounds.width;
+            const scaleY = destinationBounds.height / sourceBounds.height;
+            const nameAnimation = flyingName.animate([
+                { transform: 'translate(0, 0) scale(1, 1)' },
+                { transform: `translate(${translateX}px, ${translateY}px) scale(${scaleX}, ${scaleY})` }
+            ], {
+                duration: 900,
+                easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)'
+            });
+
+            document.documentElement.classList.add('welcome-leaving');
+            nameAnimation.addEventListener('finish', () => {
+                flyingName.remove();
+                closeWelcomeScreen();
+            }, { once: true });
+        });
 
         const personalPhotoGroup = document.querySelector('.personal-photo-group');
         const personalPhoto = personalPhotoGroup.querySelector('.personal-photo');
@@ -481,43 +677,6 @@
                 block: 'start'
             });
         });
-
-        // Reveal page content as it enters the viewport.
-        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            const revealElements = [
-                ...document.querySelectorAll('#about > div, main > section:not(#about), #obsessions .grid > a')
-            ];
-
-            let cardIndex = 0;
-            revealElements.forEach((element) => {
-                element.classList.add('scroll-reveal');
-                if (element.matches('#obsessions .grid > a')) {
-                    element.style.setProperty('--reveal-delay', `${(cardIndex % 3) * 90}ms`);
-                    cardIndex += 1;
-                }
-            });
-
-            let revealFrame = 0;
-            const revealVisibleElements = () => {
-                revealFrame = 0;
-                revealElements.forEach((element) => {
-                    const bounds = element.getBoundingClientRect();
-                    if (bounds.top < window.innerHeight * 0.9 && bounds.bottom > 0) {
-                        element.classList.add('is-visible');
-                    }
-                });
-            };
-
-            const scheduleReveal = () => {
-                if (!revealFrame) {
-                    revealFrame = window.requestAnimationFrame(revealVisibleElements);
-                }
-            };
-
-            window.addEventListener('scroll', scheduleReveal, { passive: true });
-            window.addEventListener('resize', scheduleReveal);
-            revealVisibleElements();
-        }
 
         // Copy business email with clipboard and legacy-browser support.
         async function copyEmail() {
