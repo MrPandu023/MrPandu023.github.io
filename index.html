@@ -10,7 +10,13 @@
     <link rel="preload" as="image" href="pictures/nameplate.png">
     <link rel="preload" as="image" href="pictures/Dev%20Works/Trial%20center/trialcenter_3.jpg">
     <script>
-        document.documentElement.classList.add('welcome-enabled');
+        try {
+            if (sessionStorage.getItem('portfolioEntered') !== 'true') {
+                document.documentElement.classList.add('welcome-enabled');
+            }
+        } catch {
+            document.documentElement.classList.add('welcome-enabled');
+        }
     </script>
 
     <!-- Tailwind CSS -->
@@ -507,8 +513,11 @@
         const welcomeScreen = document.getElementById('welcomeScreen');
         const welcomePrompt = document.querySelector('.welcome-screen__prompt');
         const welcomeStatus = document.getElementById('welcomeStatus');
-        pageShell.inert = true;
-        welcomeScreen.focus();
+        const welcomeEnabled = document.documentElement.classList.contains('welcome-enabled');
+        pageShell.inert = welcomeEnabled;
+        if (welcomeEnabled) {
+            welcomeScreen.focus();
+        }
         let isEntering = false;
 
         const loadAndDecodeImage = (source) => new Promise((resolve) => {
@@ -543,12 +552,44 @@
             }
         });
 
-        const pageImageSources = new Set(
+        const siteImagePaths = [
+            'pictures/band_dashain.JPG',
+            'pictures/band_parentsday.JPG',
+            'pictures/class9_performance.jpg',
+            'pictures/cursor.webp',
+            'pictures/espcam_front.jpg',
+            'pictures/IMG_2417.JPG',
+            'pictures/Mr_pandu_logo_1.jpg',
+            'pictures/musical-content-background.jpg',
+            'pictures/nameplate.png',
+            'pictures/personal_photo.png',
+            'pictures/stage_performance.jpg',
+            'pictures/stage_performance2.jpg',
+            'pictures/surveillance-car-video-thumbnail.png',
+            'pictures/survilence_car%20front.jpg',
+            'pictures/survilence_carside.jpg',
+            'pictures/uniglobe_withcar.jpg',
+            'pictures/Dev%20Works/Trial%20center/trialcenter_1.jpg',
+            'pictures/Dev%20Works/Trial%20center/trialcenter_2.jpg',
+            'pictures/Dev%20Works/Trial%20center/trialcenter_3.jpg',
+            'pictures/Dev%20Works/Trial%20center/trialcenter_4.jpg',
+            'pictures/Dev%20Works/Trial%20center/trialcenter_5.jpg',
+            'pictures/Dev%20Works/Trial%20center/trialcenter_6.jpg',
+            'https://img.youtube.com/vi/ObVLa1-FxtA/hqdefault.jpg',
+            'https://img.youtube.com/vi/19d3KLzmUuA/hqdefault.jpg',
+            'https://img.youtube.com/vi/r74kLJcNWwU/hqdefault.jpg',
+            'https://img.youtube.com/vi/k3U0WkLWW5Y/hqdefault.jpg'
+        ];
+        const pageImageSources = new Set();
+        if (welcomeEnabled) {
+            siteImagePaths.forEach((path) => {
+                pageImageSources.add(new URL(path, document.baseURI).href);
+            });
             [...document.images]
                 .map((image) => image.currentSrc || image.src)
                 .filter(Boolean)
-        );
-        pageImageSources.add(new URL('pictures/Mr_pandu_logo_1.jpg', document.baseURI).href);
+                .forEach((source) => pageImageSources.add(source));
+        }
         const pageImagesReady = Promise.all(
             [...pageImageSources].map((source) => loadAndDecodeImage(source))
         );
@@ -569,6 +610,11 @@
             const closeWelcomeScreen = () => {
                 pageShell.inert = false;
                 welcomeScreen.blur();
+                try {
+                    sessionStorage.setItem('portfolioEntered', 'true');
+                } catch (error) {
+                    console.error('Could not remember that the portfolio has been entered for this tab.', error);
+                }
                 document.documentElement.classList.remove('welcome-enabled', 'welcome-leaving');
             };
 
